@@ -8,24 +8,24 @@ html {
 
 @layer base {
   :root {
-    --background: 180 25% 13%;
-    --foreground: 0 0% 98%;
-    --card: 180 25% 16%;
-    --card-foreground: 0 0% 98%;
-    --popover: 180 25% 14%;
-    --popover-foreground: 0 0% 98%;
+    --background: 0 0% 4%;
+    --foreground: 0 0% 79%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 79%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 79%;
     --primary: 275 100% 45%;
     --primary-foreground: 0 0% 98%;
-    --secondary: 180 15% 25%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 180 15% 20%;
-    --muted-foreground: 0 0% 63.9%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 90%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 50%;
     --accent: 282 100% 61%;
     --accent-foreground: 0 0% 98%;
     --destructive: 0 62.8% 45.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 180 15% 25%;
-    --input: 180 15% 25%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
     --ring: 282 100% 70%;
     --radius: 0.5rem;
     
