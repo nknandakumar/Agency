@@ -4,8 +4,8 @@ import { PersonalizedHeroContent } from "./personalized-hero-content";
 import Image from "next/image";
 
 export function Hero() {
-  const originalHeadline = "We build websites and digital experiences that build trust and grow.";
-  const originalSubheadline = "You're here because your business deserves more than a good-looking site. You need a site that works — one that tells your story, builds trust, and turns visitors into customers.";
+  const originalHeadline = "We build websites and digital experiences that build trust and growth.";
+  const originalSubheadline = "High-converting websites that bring your online presence into a powerful business asset — designed to turn visitors into customers";
   const smallScreenHeadline = "High-converting websites that turn your online presence into profit.";
 
   return (
@@ -23,27 +23,14 @@ export function Hero() {
             originalSubheadline={originalSubheadline}
             smallScreenHeadline={smallScreenHeadline}
           />
-          <div className="mt-10 flex items-center justify-center gap-x-6">
+          <div className="mt-10 flex items-center justify-center gap-x-6 rounded-full">
             <Button size="lg" asChild>
-              <a href="#contact">Get a Website That Sells</a>
+              <a href="#contact">Contact</a>
             </Button>
-            <Button size="lg" variant="outline" asChild>
+            <Button size="lg" className="rounded-full border" variant="outline" asChild>
               <a href="#work">View Our Work</a>
             </Button>
           </div>
-        </div>
-        <div className="mt-16 sm:mt-24">
-            <div className="rounded-xl border border-white/10 bg-white/5 p-2 shadow-2xl shadow-black/40 ring-1 ring-white/10">
-                <Image 
-                    src="https://placehold.co/1200x600.png" 
-                    alt="Dashboard preview"
-                    data-ai-hint="website dashboard"
-                    width={1200}
-                    height={600}
-                    className="rounded-lg"
-                    priority
-                />
-            </div>
         </div>
       </Container>
     </section>

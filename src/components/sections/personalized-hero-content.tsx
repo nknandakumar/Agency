@@ -16,7 +16,7 @@ export function PersonalizedHeroContent({
 
   return (
     <>
-      <h1 className="font-headline text-4xl font-bold tracking-tighter text-white sm:text-5xl md:text-6xl lg:text-7xl">
+      <h1 className="font-headline text-4xl font-bold tracking-tighter text-white sm:text-3xl md:text-6xl lg:text-7xl">
         <span className="hidden md:block">{originalHeadline}</span>
         <span className="md:hidden">{smallScreenHeadline}</span>
       </h1>
