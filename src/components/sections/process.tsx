@@ -45,7 +45,8 @@ export function Process() {
           trigger: slider.current,
           pin: true,
           scrub: 1,
-          end: () => "+=" + (slider.current!.offsetWidth)
+          snap: 1 / (panels.length - 1),
+          end: () => "+=" + slider.current!.offsetWidth,
         }
       });
     }, component);
@@ -55,37 +56,33 @@ export function Process() {
 
   return (
     <section id="process" className="bg-secondary/30" ref={component}>
-        <div className="relative h-[300vh]">
-            <div className="sticky top-0 flex h-screen items-center overflow-hidden">
-                <Container className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-                    <div className="pr-8">
-                        <p className="text-sm font-medium text-gray-400">(PROCESS)</p>
-                        <h2 className="mt-2 font-headline text-6xl font-bold tracking-tighter text-white sm:text-7xl">
-                            HOW WE WORK
-                        </h2>
-                    </div>
-                </Container>
-
-                <div className="absolute left-1/2 top-0 flex h-full w-[200vw] items-center" ref={slider}>
-                    <div className="flex w-[400vw]">
-                         {processSteps.map((step) => (
-                          <div key={step.step} className="panel flex w-screen items-center justify-start border-l border-white/20 px-12">
-                            <div className="max-w-md">
-                              <p className="font-semibold text-white">
-                                STEP {step.step}.
-                                <span className="text-accent">.</span>
-                              </p>
-                              <h3 className="mt-12 font-headline text-4xl font-bold text-white">
-                                {step.title}
-                              </h3>
-                              <p className="mt-4 text-gray-300">
-                                {step.description}
-                              </p>
+        <div className="overflow-hidden">
+            <div ref={slider} className="flex h-screen w-[400vw]">
+                {processSteps.map((step, index) => (
+                    <div key={step.step} className="panel flex w-screen items-center justify-center">
+                        <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+                            <div className={index % 2 === 0 ? "lg:order-last" : ""}>
+                                <div className="space-y-4">
+                                    <p className="text-sm font-medium uppercase tracking-widest text-gray-400">
+                                        Step {String(step.step).padStart(2, '0')}
+                                    </p>
+                                    <h3 className="font-headline text-4xl font-bold text-white md:text-5xl">
+                                        {step.title}
+                                    </h3>
+                                    <p className="text-lg text-gray-300">
+                                        {step.description}
+                                    </p>
+                                </div>
                             </div>
-                          </div>
-                        ))}
+                             <div className="relative flex h-96 items-center justify-center">
+                                <div className="absolute inset-0 rounded-full bg-primary/10 blur-3xl"></div>
+                                <p className="font-headline text-[12rem] font-bold text-white text-opacity-10">
+                                    {String(step.step).padStart(2, '0')}
+                                </p>
+                            </div>
+                        </Container>
                     </div>
-                </div>
+                ))}
             </div>
         </div>
     </section>
