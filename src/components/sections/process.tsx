@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useRef } from "react";
@@ -32,58 +33,67 @@ const processSteps = [
 ];
 
 export function Process() {
-  const component = useRef<HTMLElement>(null);
-  const slider = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
+    if (!scrollRef.current || !sectionRef.current) return;
+    
+    const getToValue = () => -(scrollRef.current!.scrollWidth - window.innerWidth);
+
     let ctx = gsap.context(() => {
-      let panels = gsap.utils.toArray(".panel");
-      if (panels.length === 0 || !slider.current) return;
-      
-      gsap.to(panels, {
-        xPercent: -100 * (panels.length - 1),
-        ease: "none",
-        scrollTrigger: {
-          trigger: slider.current,
-          pin: true,
-          scrub: 0.5, // Smoother scrub
-          end: () => "+=" + (slider.current!.offsetWidth - window.innerWidth),
+      gsap.fromTo(
+        scrollRef.current,
+        { x: 0 },
+        {
+          x: getToValue,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top top",
+            end: () => `+=${scrollRef.current!.scrollWidth - window.innerWidth}`,
+            scrub: 1,
+            pin: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
         }
-      });
-    }, component);
+      );
+    }, sectionRef);
+    
     return () => ctx.revert();
-  }, { dependencies: [] });
+  }, []);
 
 
   return (
-    <section id="process" className="bg-secondary/30" ref={component}>
-        <div className="overflow-hidden">
-            <div ref={slider} className="relative flex h-screen w-[400vw]">
-                {processSteps.map((step, index) => (
-                    <div key={step.step} className="panel flex w-screen items-center justify-center p-8">
-                        <Container className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
-                            <div className="flex flex-col items-start space-y-4 max-w-lg">
-                                <p className="text-base font-semibold uppercase tracking-widest text-accent">
-                                    Step {String(step.step).padStart(2, '0')}
-                                </p>
-                                <h3 className="font-headline text-4xl font-bold text-white md:text-5xl">
-                                    {step.title}
-                                </h3>
-                                <p className="text-lg text-gray-300">
-                                    {step.description}
-                                </p>
-                            </div>
-                             <div className="relative flex h-96 items-center justify-center">
-                                <div className="absolute inset-0 rounded-full bg-primary/10 blur-3xl"></div>
-                                <p className="font-headline text-[16rem] font-bold text-white text-opacity-10 leading-none">
-                                    {String(step.step).padStart(2, '0')}
-                                </p>
-                            </div>
-                        </Container>
-                    </div>
-                ))}
+    <section id="process" ref={sectionRef} className="relative h-[100vh] w-full overflow-hidden bg-secondary/30">
+      <div className="pin-wrap flex h-full items-center justify-start">
+        <div ref={scrollRef} className="animation-wrap flex items-center gap-16 px-16">
+          {processSteps.map((step) => (
+            <div key={step.step} className="panel flex w-[90vw] max-w-5xl shrink-0 items-center justify-center lg:w-[60vw]">
+              <Container className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
+                <div className="flex flex-col items-start space-y-4 max-w-lg">
+                  <p className="text-base font-semibold uppercase tracking-widest text-accent">
+                    Step {String(step.step).padStart(2, '0')}
+                  </p>
+                  <h3 className="font-headline text-4xl font-bold text-white md:text-5xl">
+                    {step.title}
+                  </h3>
+                  <p className="text-lg text-gray-300">
+                    {step.description}
+                  </p>
+                </div>
+                <div className="relative hidden h-96 items-center justify-center lg:flex">
+                  <div className="absolute inset-0 rounded-full bg-primary/10 blur-3xl"></div>
+                  <p className="font-headline text-[16rem] font-bold text-white text-opacity-10 leading-none">
+                    {String(step.step).padStart(2, '0')}
+                  </p>
+                </div>
+              </Container>
             </div>
+          ))}
         </div>
+      </div>
     </section>
   );
 }
