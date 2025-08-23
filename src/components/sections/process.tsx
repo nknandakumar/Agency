@@ -68,7 +68,7 @@ export function Process() {
   return (
     <section id="process" ref={sectionRef} className="relative h-[100vh] w-full overflow-hidden bg-background">
       <div className="pin-wrap flex h-full items-center justify-start">
-        <div ref={scrollRef} className="animation-wrap flex items-center">
+        <div ref={scrollRef} className="animation-wrap flex  items-center">
             <div className="panel flex w-[40vw] shrink-0 items-center justify-center px-8 lg:w-[35vw] lg:px-16">
                  <div className="flex flex-col">
                     <p className="font-mono text-sm uppercase text-gray-400 tracking-widest">(Process)</p>
