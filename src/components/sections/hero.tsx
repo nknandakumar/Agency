@@ -4,19 +4,19 @@ import { PersonalizedHeroContent } from "./personalized-hero-content";
 import Image from "next/image";
 
 export function Hero() {
-  const originalHeadline = "We build websites and digital experiences that build trust and growth.";
-  const originalSubheadline = "High-converting websites that bring your online presence into a powerful business asset — designed to turn visitors into customers";
-  const smallScreenHeadline = "High-converting websites that turn your online presence into profit.";
+  const originalHeadline = "You've reached the right place to turn your online presence into powerful business asset .";
+  const originalSubheadline = "high-converting websites designed to attract, engage, and turn visitors into customers.";
+
 
   return (
-    <section id="hero" className="relative overflow-hidden py-20 md:py-32 lg:py-40">
-  
+    <section id="hero" className="relative overflow-hidden py-20 min-h-[100vh] md:py-32 lg:py-40 md:min-h-0 flex items-center">
+
       <Container className="relative z-10">
         <div className="mx-auto max-w-5xl text-center">
-          <PersonalizedHeroContent 
+          <PersonalizedHeroContent
             originalHeadline={originalHeadline}
             originalSubheadline={originalSubheadline}
-            smallScreenHeadline={smallScreenHeadline}
+
           />
           <div className="mt-10 flex items-center justify-center gap-x-6 ">
             <Button size="lg" className="rounded-full" asChild>

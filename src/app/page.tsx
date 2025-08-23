@@ -13,7 +13,7 @@ import { FinalCta } from "@/components/sections/final-cta";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex overflow-x-hidden min-h-screen flex-col">
       <Header />
     
       <main className="flex-1">

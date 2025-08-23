@@ -12,7 +12,7 @@ export function About() {
             We Don’t Just Build Sites. We Build Your Online Salesperson.
           </h2>
           <p className="mt-6 text-lg leading-8 text-gray-300">
-            At <span className="font-semibold text-white">ConversionSites</span>, we’re focused on helping small businesses grow with websites built for real-world results.
+            At <span className="font-semibold text-white">Nstudio</span>, we’re focused on helping businesses grow with websites built for real-world results.
           </p>
         </div>
         <div className="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-8 text-center lg:max-w-none lg:grid-cols-3">

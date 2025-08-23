@@ -27,8 +27,8 @@ export function Header() {
   ];
 
   return (
-    <header >
-      <div className="relative w-full">
+    <header className="" >
+      <div className="relative  w-full">
         <Navbar >
           <NavBody>
             <NavbarLogo />
