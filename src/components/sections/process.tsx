@@ -1,4 +1,12 @@
+"use client";
+
+import { useRef } from "react";
 import { Container } from "@/components/ui/container";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const processSteps = [
   {
@@ -24,8 +32,30 @@ const processSteps = [
 ];
 
 export function Process() {
+  const component = useRef<HTMLDivElement>(null);
+  const slider = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    let ctx = gsap.context(() => {
+      let panels = gsap.utils.toArray(".panel");
+      gsap.to(panels, {
+        xPercent: -100 * (panels.length - 1),
+        ease: "none",
+        scrollTrigger: {
+          trigger: slider.current,
+          pin: true,
+          scrub: 1,
+          snap: 1 / (panels.length - 1),
+          end: () => "+=" + slider.current!.offsetWidth
+        }
+      });
+    }, component);
+    return () => ctx.revert();
+  });
+
+
   return (
-    <section id="process" className="bg-secondary/30 py-20 sm:py-32">
+    <section id="process" className="bg-secondary/30 py-20 sm:py-32" ref={component}>
       <Container className="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-8">
         <div className="lg:col-span-1">
             <p className="text-sm font-medium text-gray-400">(PROCESS)</p>
@@ -33,25 +63,27 @@ export function Process() {
                 HOW WE WORK
             </h2>
         </div>
-        <div className="overflow-x-auto lg:col-span-2">
-          <div className="flex w-max space-x-8 pb-4">
-            {processSteps.map((step) => (
-              <div key={step.step} className="flex-shrink-0 w-72 border-l border-white/20 pl-6">
-                <p className="font-semibold text-white">
-                  STEP {step.step}.
-                  <span className="text-accent">.</span>
-                </p>
-                <h3 className="mt-12 font-headline text-3xl font-bold text-white">
-                  {step.title}
-                </h3>
-                <p className="mt-4 text-gray-300">
-                  {step.description}
-                </p>
+      </Container>
+      <div className="mt-16 overflow-x-hidden" ref={slider}>
+          <div className="w-[400vw] h-[60vh] flex flex-wrap">
+             {processSteps.map((step) => (
+              <div key={step.step} className="panel flex-shrink-0 w-screen h-full flex items-center justify-center border-l border-white/20 px-6">
+                <div>
+                  <p className="font-semibold text-white">
+                    STEP {step.step}.
+                    <span className="text-accent">.</span>
+                  </p>
+                  <h3 className="mt-12 font-headline text-3xl font-bold text-white">
+                    {step.title}
+                  </h3>
+                  <p className="mt-4 text-gray-300 max-w-md">
+                    {step.description}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
-        </div>
-      </Container>
+      </div>
     </section>
   );
 }
