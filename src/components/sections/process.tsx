@@ -12,18 +12,18 @@ gsap.registerPlugin(ScrollTrigger);
 const processSteps = [
   {
     step: 1,
-    title: "Discovery & Strategy",
-    description: "We start by diving deep into your business, goals, and target audience to lay the groundwork for a website that delivers results.",
+    title: "Discovery Phase",
+    description: "Understanding your, goals, pain points, audience, and what sets you apart.",
   },
   {
     step: 2,
-    title: "Design & Prototyping",
-    description: "Next, we create a custom, conversion-focused design and interactive prototype so you can experience the site before it's built.",
+    title: "Project Kickoff",
+    description: "Setting up projects, aligning on scope and milestones, and diving into the work.",
   },
   {
     step: 3,
-    title: "Development & Testing",
-    description: "Our team brings the design to life with clean, efficient code, ensuring your website is fast, responsive, and bug-free on all devices.",
+    title: "Receive & Refine",
+    description: "Sharing initial designs, gathering feedback, and turning it into action.",
   },
   {
     step: 4,
@@ -38,7 +38,7 @@ export function Process() {
 
   useGSAP(() => {
     if (!scrollRef.current || !sectionRef.current) return;
-    
+
     const getToValue = () => -(scrollRef.current!.scrollWidth - window.innerWidth);
 
     let ctx = gsap.context(() => {
@@ -60,36 +60,42 @@ export function Process() {
         }
       );
     }, sectionRef);
-    
+
     return () => ctx.revert();
   }, []);
 
 
   return (
-    <section id="process" ref={sectionRef} className="relative h-[100vh] w-full overflow-hidden bg-secondary/30">
+    <section id="process" ref={sectionRef} className="relative h-[100vh] w-full overflow-hidden bg-background">
       <div className="pin-wrap flex h-full items-center justify-start">
-        <div ref={scrollRef} className="animation-wrap flex items-center gap-16 px-16">
+        <div ref={scrollRef} className="animation-wrap flex items-center">
+            <div className="panel flex w-[40vw] shrink-0 items-center justify-center px-8 lg:w-[35vw] lg:px-16">
+                 <div className="flex flex-col">
+                    <p className="font-mono text-sm uppercase text-gray-400 tracking-widest">(Process)</p>
+                    <h2 className="font-headline text-7xl font-extrabold text-white leading-none tracking-tighter md:text-8xl lg:text-9xl">
+                        HOW WE
+                        <br />
+                        WORK
+                    </h2>
+                </div>
+            </div>
           {processSteps.map((step) => (
-            <div key={step.step} className="panel flex w-[90vw] max-w-5xl shrink-0 items-center justify-center lg:w-[60vw]">
-              <Container className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
-                <div className="flex flex-col items-start space-y-4 max-w-lg">
-                  <p className="text-base font-semibold uppercase tracking-widest text-accent">
-                    Step {String(step.step).padStart(2, '0')}
-                  </p>
-                  <h3 className="font-headline text-4xl font-bold text-white md:text-5xl">
-                    {step.title}
-                  </h3>
-                  <p className="text-lg text-gray-300">
-                    {step.description}
-                  </p>
+            <div key={step.step} className="panel flex w-[80vw] max-w-lg shrink-0 items-center justify-center border-l border-white/20 px-8 lg:w-[30vw] lg:px-12">
+               <div className="flex h-[300px] flex-col justify-between">
+                    <div>
+                        <p className="font-mono text-lg font-medium uppercase tracking-wider text-gray-300">
+                            Step {step.step}<span className="text-primary">.</span>
+                        </p>
+                    </div>
+                    <div className="space-y-4">
+                        <h3 className="font-headline text-5xl font-bold text-white lg:text-6xl">
+                            {step.title}
+                        </h3>
+                        <p className="text-lg text-gray-400">
+                            {step.description}
+                        </p>
+                    </div>
                 </div>
-                <div className="relative hidden h-96 items-center justify-center lg:flex">
-                  <div className="absolute inset-0 rounded-full bg-primary/10 blur-3xl"></div>
-                  <p className="font-headline text-[16rem] font-bold text-white text-opacity-10 leading-none">
-                    {String(step.step).padStart(2, '0')}
-                  </p>
-                </div>
-              </Container>
             </div>
           ))}
         </div>
